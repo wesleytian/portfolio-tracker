@@ -463,6 +463,8 @@
       const cur = investments.find(x => x.id === id);
       const today = new Date().toLocaleDateString("en-CA");
       if (field === "invested_on" && value && value <= today && cur?.status === "pending") body.status = "active";
+      // No date, or a future one, means it hasn't gone out yet: an active row becomes pending.
+      if (field === "invested_on" && (!value || value > today) && cur?.status === "active") body.status = "pending";
       const row = await api(`/api/portfolio/investments/${id}`, "PUT", body);
       investments = investments.map(x => x.id === id ? row : x);
       toast("Saved"); drawTotals(); drawPacing(); drawInvestments();
