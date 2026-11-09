@@ -317,7 +317,7 @@
       { key: "source", label: "How I got it", edit: "menu:tags", sort: i => (i.source || "~").toLowerCase(), show: i => tagPill(i.source) },
       { key: "invested_on", label: "Date", edit: "date", sort: i => i.status === "pending" ? "9999" : i.invested_on || "",
         show: i => i.status === "pending" ? `<span class="text-neutral-400 italic">${i.invested_on ? monthYr(i.invested_on) + " " : ""}future</span>` : monthYr(i.invested_on), cls: "text-neutral-600" },
-      { key: "kind", label: "Type", edit: "menu:kind", title: "Direct investment or fund (LP)", sort: i => i.kind || "direct", show: i => i.kind === "fund" ? "Fund (LP)" : "Direct", cls: "text-neutral-600" },
+      { key: "kind", label: "Type", edit: "menu:kind", title: "Direct investment or fund (LP)", sort: i => i.kind || "direct", show: i => `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md border border-neutral-200 bg-white whitespace-nowrap hover:border-neutral-400">${i.kind === "fund" ? "Fund (LP)" : "Direct"}<span class="text-neutral-400 text-xs">▾</span></span>`, cls: "text-neutral-600" },
       { key: "amount", label: "Amount", edit: "num", sort: i => i.amount || 0, show: i => money(i.amount), right: 1 },
       { key: "entry_valuation", label: "Entry val.", edit: "text", sort: i => parseUsd(i.entry_valuation) || 0, show: i => esc(shortVal(i.entry_valuation)), cls: "text-neutral-600" },
       { key: "current_valuation", label: "Val. now", edit: "text", sort: i => parseUsd(i.current_valuation || i.entry_valuation) || 0,
