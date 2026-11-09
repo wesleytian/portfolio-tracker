@@ -317,7 +317,8 @@
       { key: "source", label: "How I got it", edit: "menu:tags", sort: i => (i.source || "~").toLowerCase(), show: i => tagPill(i.source) },
       { key: "invested_on", label: "Date", edit: "date", sort: i => i.status === "pending" ? "9999" : i.invested_on || "",
         show: i => i.status === "pending" ? `<span class="text-neutral-400 italic">${i.invested_on ? monthYr(i.invested_on) + " " : ""}future</span>` : monthYr(i.invested_on), cls: "text-neutral-600" },
-      { key: "kind", label: "Type", edit: "menu:kind", title: "Direct investment or fund (LP)", sort: i => i.kind || "direct", show: i => `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md border border-neutral-200 bg-white whitespace-nowrap hover:border-neutral-400">${i.kind === "fund" ? "Fund (LP)" : "Direct"}<span class="text-neutral-400 text-xs">▾</span></span>`, cls: "text-neutral-600" },
+      { key: "kind", label: "Fund", edit: "toggle", title: "Tick for a fund (LP) position; leave unticked for a direct investment", sort: i => i.kind === "fund" ? 1 : 0,
+        show: i => `<input type="checkbox" ${i.kind === "fund" ? "checked" : ""} class="w-4 h-4 accent-neutral-900 cursor-pointer pointer-events-none" aria-label="Fund (LP)" />` },
       { key: "amount", label: "Amount", edit: "num", sort: i => i.amount || 0, show: i => money(i.amount), right: 1 },
       { key: "entry_valuation", label: "Entry val.", edit: "text", sort: i => parseUsd(i.entry_valuation) || 0, show: i => esc(shortVal(i.entry_valuation)), cls: "text-neutral-600" },
       { key: "current_valuation", label: "Val. now", edit: "text", sort: i => parseUsd(i.current_valuation || i.entry_valuation) || 0,
@@ -553,11 +554,12 @@
           try { await saveField(id, field, String(value).trim()); } catch { drawInvestments(); }
         } else drawInvestments();
         if (move) {
-          const cells = [...$("investments").querySelectorAll(`[data-id="${id}"][data-cell]`)];
+          const cells = [...$("investments").querySelectorAll(`[data-id="${id}"][data-cell]`)].filter(c => c.dataset.cell === field || COLUMNS.find(k => k.key === c.dataset.cell)?.edit !== "toggle");
           const next = cells[cells.findIndex(c => c.dataset.cell === field) + move];
           if (next) editCell(next);
         }
       };
+      if (col.edit === "toggle") return finish(raw === "fund" ? "direct" : "fund");
       if (col.edit.startsWith("menu:")) return pickMenu(td, col.edit.slice(5), raw, v => finish(v));
       if (col.edit === "long") return textPopup(td, raw, v => finish(v));
 
