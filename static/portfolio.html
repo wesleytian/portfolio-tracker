@@ -317,6 +317,7 @@
       { key: "source", label: "How I got it", edit: "menu:tags", sort: i => (i.source || "~").toLowerCase(), show: i => tagPill(i.source) },
       { key: "invested_on", label: "Date", edit: "date", sort: i => i.status === "pending" ? "9999" : i.invested_on || "",
         show: i => i.status === "pending" ? `<span class="text-neutral-400 italic">${i.invested_on ? monthYr(i.invested_on) + " " : ""}future</span>` : monthYr(i.invested_on), cls: "text-neutral-600" },
+      { key: "kind", label: "Type", edit: "menu:kind", title: "Direct investment or fund (LP)", sort: i => i.kind || "direct", show: i => i.kind === "fund" ? "Fund (LP)" : "Direct", cls: "text-neutral-600" },
       { key: "amount", label: "Amount", edit: "num", sort: i => i.amount || 0, show: i => money(i.amount), right: 1 },
       { key: "entry_valuation", label: "Entry val.", edit: "text", sort: i => parseUsd(i.entry_valuation) || 0, show: i => esc(shortVal(i.entry_valuation)), cls: "text-neutral-600" },
       { key: "current_valuation", label: "Val. now", edit: "text", sort: i => parseUsd(i.current_valuation || i.entry_valuation) || 0,
@@ -334,7 +335,6 @@
       { key: "current_stage", label: "Stage now", edit: "menu:stage", extra: 1, sort: i => (i.current_stage || "~").toLowerCase() },
       { key: "weight", label: "Weight", extra: 1, title: "Share of the portfolio's total worth now", sort: i => weight(i) ?? 0, show: i => weight(i) != null ? (weight(i) * 100).toFixed(1) + "%" : "", right: 1, cls: "text-neutral-600" },
       { key: "gain", label: "Gain", extra: 1, title: "worth + returned − invested", sort: i => gain(i) ?? -Infinity, show: i => i.amount && gain(i) != null ? money(gain(i)) : "", right: 1, tone: 1 },
-      { key: "kind", label: "Type", edit: "menu:kind", extra: 1, title: "Direct investment or fund (LP)", sort: i => i.kind || "direct", show: i => i.kind === "fund" ? "Fund (LP)" : "Direct", cls: "text-neutral-600" },
       { key: "status", label: "Status", edit: "menu:status", extra: 1, sort: i => i.status || "", show: i => esc(STATUS_LABEL[i.status] || ""), cls: "text-neutral-600" },
       { key: "returned", label: "Returned", edit: "num", extra: 1, title: "Cash back so far", sort: i => i.returned || 0, show: i => i.returned ? money(i.returned) : "", right: 1 },
     ];
